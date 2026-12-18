@@ -50,7 +50,7 @@ export const metadata: Metadata = typeSafeObjectFromEntries(typeSafeObjectEntrie
     case "focus":
       return [k, {
         name: v.zh,
-        sources: ["36kr-quick", "ithome", "sspai", "aihot", "solidot", "juejin", "github-trending-today", "producthunt", "hackernews"].filter(id => sources[id as SourceID] && !sources[id as SourceID].redirect) as SourceID[],
+        sources: ["weibo", "ithome", "sspai", "aihot", "solidot", "juejin", "github-trending-today", "producthunt", "hackernews"].filter(id => sources[id as SourceID] && !sources[id as SourceID].redirect) as SourceID[],
       }]
     case "hottest":
       return [k, {
