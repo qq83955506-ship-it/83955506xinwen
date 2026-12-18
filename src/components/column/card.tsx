@@ -33,11 +33,9 @@ export const CardWrapper = forwardRef<HTMLElement, ItemsProps>(({ id, isDragging
     <div
       ref={ref}
       className={$(
-        "flex flex-col h-500px rounded-2xl p-4 cursor-default",
-        // "backdrop-blur-5",
+        "ns-card flex flex-col h-500px p-4 cursor-default",
         "transition-opacity-300",
         isDragging && "op-50",
-        `bg-${sources[id].color}-500 dark:bg-${sources[id].color} bg-op-40!`,
       )}
       style={{
         transformOrigin: "50% 50%",
@@ -127,7 +125,7 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
               </span>
               {sources[id]?.title && <span className={$("text-sm", `color-${sources[id].color} bg-base op-80 bg-op-50! px-1 rounded`)}>{sources[id].title}</span>}
             </span>
-            <span className="text-xs op-70"><UpdatedTime isError={isError} updatedTime={data?.updatedTime} /></span>
+            <span className="text-xs op-70"><UpdatedTime isError={isError} status={data?.status} updatedTime={data?.updatedTime} /></span>
           </span>
         </div>
         <div className={$("flex gap-2 text-lg", `color-${sources[id].color}`)}>
@@ -153,7 +151,7 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
 
       <OverlayScrollbar
         className={$([
-          "h-full p-2 overflow-y-auto rounded-2xl bg-base bg-op-70!",
+          "ns-list h-full p-2 overflow-y-auto",
           isFetching && `animate-pulse`,
           `sprinkle-${sources[id].color}`,
         ])}
@@ -170,10 +168,10 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
   )
 }
 
-function UpdatedTime({ isError, updatedTime }: { updatedTime: any, isError: boolean }) {
+function UpdatedTime({ isError, status, updatedTime }: { updatedTime: any, isError: boolean, status?: string }) {
   const relativeTime = useRelativeTime(updatedTime ?? "")
-  if (relativeTime) return `${relativeTime}更新`
-  if (isError) return "获取失败"
+  if (relativeTime) return (isError || status === "cache") ? `缓存数据 · ${relativeTime}更新` : `${relativeTime}更新`
+  if (isError) return "暂时获取失败，稍后重试"
   return "加载中..."
 }
 
@@ -238,10 +236,10 @@ function NewsListHot({ items }: { items: NewsItem[] }) {
           title={item.extra?.hover}
           className={$(
             "flex gap-2 items-center items-stretch relative cursor-pointer [&_*]:cursor-pointer transition-all",
-            "hover:bg-neutral-400/10 rounded-md pr-1 visited:(text-neutral-400)",
+            "ns-item hover:bg-neutral-400/10 pr-1 visited:(text-neutral-400)",
           )}
         >
-          <span className={$("bg-neutral-400/10 min-w-6 flex justify-center items-center rounded-md text-sm")}>
+          <span className={$("ns-rank min-w-6 flex justify-center items-center text-sm", i < 3 && "ns-rank-top")}>
             {i + 1}
           </span>
           {!!item.extra?.diff && <DiffNumber diff={item.extra.diff} />}

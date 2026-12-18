@@ -43,7 +43,7 @@ export function preprocessMetadata(target: PrimitiveMetadata) {
         typeSafeObjectEntries(target.data)
           .filter(([id]) => initialMetadata[id])
           .map(([id, s]) => {
-            if (id === "focus") return [id, s.filter(k => sources[k]).map(k => sources[k].redirect ?? k)]
+            if (id === "focus") { const f = s.filter(k => sources[k]).map(k => sources[k].redirect ?? k); return [id, f.length ? f : initialMetadata.focus] }
             return [id, initialMetadata[id]]
           }),
       ),
@@ -53,7 +53,7 @@ export function preprocessMetadata(target: PrimitiveMetadata) {
   } as PrimitiveMetadata
 }
 
-export const primitiveMetadataAtom = createPrimitiveMetadataAtom("metadata", {
+export const primitiveMetadataAtom = createPrimitiveMetadataAtom("metadata-nanshen-v1", {
   updatedTime: 0,
   data: initialMetadata,
   action: "init",

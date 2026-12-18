@@ -56,3 +56,68 @@ button:disabled {
 .grabbing * {
   cursor: grabbing;
 }
+/* ===== 楠神资讯 · HyperOS 毛玻璃魔改 ===== */
+:root { --ns-orange: #ff6900; --ns-orange2: #ff8a3d; }
+body {
+  font-family: MiSans, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #eef1f6 !important;
+}
+html.dark body { background: #0d1017 !important; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(560px 380px at 12% -6%, rgba(255,105,0,.34), transparent 62%),
+    radial-gradient(640px 440px at 92% 4%, rgba(64,140,255,.30), transparent 62%),
+    radial-gradient(700px 520px at 55% 108%, rgba(168,110,255,.26), transparent 62%),
+    linear-gradient(160deg, #f6f8fc, #e8edf5);
+}
+html.dark body::before {
+  background:
+    radial-gradient(560px 380px at 12% -6%, rgba(255,105,0,.26), transparent 62%),
+    radial-gradient(640px 440px at 92% 4%, rgba(64,140,255,.24), transparent 62%),
+    radial-gradient(700px 520px at 55% 108%, rgba(168,110,255,.20), transparent 62%),
+    linear-gradient(160deg, #141926, #0b0e15);
+}
+.ns-header {
+  margin: 12px 0 4px; border-radius: 22px;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 10px 34px rgba(31,45,80,.10);
+  backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
+}
+html.dark .ns-header { background: rgba(22,27,40,.55); border-color: rgba(255,255,255,.10); box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+.ns-logo { border-radius: 12px; }
+.ns-brand { display: flex; flex-direction: column; line-height: 1.15; }
+.ns-brand-name { font-size: 24px; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+.ns-brand-accent { color: var(--ns-orange); }
+.ns-brand-sub { font-size: 11px; opacity: .55; letter-spacing: 2px; white-space: nowrap; }
+@media (max-width: 640px) { .ns-brand-sub { display: none; } .ns-brand-name { font-size: 20px; } }
+.ns-nav {
+  border-radius: 999px; gap: 2px;
+  background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.6);
+  box-shadow: 0 6px 22px rgba(31,45,80,.08);
+  backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+html.dark .ns-nav { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.10); }
+.ns-nav-link { border-radius: 999px; transition: all .25s; white-space: nowrap; }
+.ns-nav-link:hover { background: rgba(255,105,0,.12); }
+.ns-nav-active { background: linear-gradient(135deg, var(--ns-orange), var(--ns-orange2)); color: #fff !important; box-shadow: 0 6px 16px rgba(255,105,0,.38); }
+.ns-card {
+  border-radius: 26px;
+  background: rgba(255,255,255,.52); border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 14px 38px rgba(31,45,80,.10);
+  backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  transition: transform .3s, box-shadow .3s;
+}
+.ns-card:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(31,45,80,.16); }
+html.dark .ns-card { background: rgba(24,30,45,.52); border-color: rgba(255,255,255,.10); box-shadow: 0 14px 38px rgba(0,0,0,.38); }
+html.dark .ns-card:hover { box-shadow: 0 22px 48px rgba(0,0,0,.5); }
+.ns-list {
+  border-radius: 18px;
+  background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.5);
+}
+html.dark .ns-list { background: rgba(255,255,255,.045); border-color: rgba(255,255,255,.07); }
+.ns-item { border-radius: 12px; padding-top: 3px; padding-bottom: 3px; }
+.ns-rank { border-radius: 9px; background: rgba(120,130,150,.14); font-weight: 600; }
+.ns-rank-top { background: linear-gradient(135deg, var(--ns-orange), var(--ns-orange2)); color: #fff; box-shadow: 0 4px 12px rgba(255,105,0,.35); }
+.ns-footer-link { color: var(--ns-orange); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .ns-card { transition: none; } .ns-card:hover { transform: none; } }

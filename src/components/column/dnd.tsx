@@ -37,7 +37,7 @@ export function Dnd() {
       <OverlayScrollbar defer className="overflow-x-auto">
         <motion.ol
           className={isMobile
-            ? "flex px-2 gap-6 pb-4 scroll-smooth"
+            ? "grid w-full gap-4 px-1 pb-4"
             : "grid w-full gap-6"}
           ref={parent}
           style={isMobile
@@ -62,11 +62,10 @@ export function Dnd() {
             },
           }}
         >
-          {items.map((id, index) => (
+          {items.map(id => (
             <motion.li
               key={id}
-              className={$(isMobile && "flex-shrink-0", isMobile && index === items.length - 1 && "mr-2")}
-              style={isMobile ? { width: `${width - 16 > WIDTH ? WIDTH : width - 16}px` } : undefined}
+              className=""
               transition={{
                 type: "tween",
                 duration: AnimationDuration / 1000,
@@ -87,11 +86,6 @@ export function Dnd() {
           ))}
         </motion.ol>
       </OverlayScrollbar>
-      {isMobile && (
-        <div className="flex justify-center">
-          <span className="text-sm text-gray-500 text-center">左右滑动查看更多</span>
-        </div>
-      )}
     </DndWrapper>
   )
 }

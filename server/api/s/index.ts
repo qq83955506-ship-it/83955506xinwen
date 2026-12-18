@@ -5,8 +5,8 @@ import type { CacheInfo } from "#/types"
 
 const info = {
   LICENCE: "MIT",
-  Github: "https://github.com/ourongxing/newsnow",
-  Sponsorship: "If you rely on this service, sponsorship is welcome to help it run for the long term. Scan the QR code https://raw.githubusercontent.com/ourongxing/newsnow/main/screenshots/reward.gif",
+  Site: "楠神资讯",
+  Author: "by 楠神 https://83955506.xyz",
 }
 
 export default defineEventHandler(async (event): Promise<SourceResponse> => {

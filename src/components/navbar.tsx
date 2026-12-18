@@ -6,16 +6,12 @@ export function NavBar() {
   const currentId = useAtomValue(currentColumnIDAtom)
   const { toggle } = useSearchBar()
   return (
-    <span className={$([
-      "flex p-3 rounded-2xl bg-primary/1 text-sm",
-      "shadow shadow-primary/20 hover:shadow-primary/50 transition-shadow-500",
-    ])}
-    >
+    <span className={$("ns-nav flex p-1.5 text-sm")}>
       <button
         type="button"
         onClick={() => toggle(true)}
         className={$(
-          "px-2 hover:(bg-primary/10 rounded-md) op-70 dark:op-90",
+          "ns-nav-link px-3 py-1.5 op-70 dark:op-90",
           "cursor-pointer transition-all",
         )}
       >
@@ -27,8 +23,8 @@ export function NavBar() {
           to="/c/$column"
           params={{ column: columnId }}
           className={$(
-            "px-2 hover:(bg-primary/10 rounded-md) cursor-pointer transition-all",
-            currentId === columnId ? "color-primary font-bold" : "op-70 dark:op-90",
+            "ns-nav-link px-3 py-1.5 cursor-pointer transition-all",
+            currentId === columnId ? "ns-nav-active font-bold" : "op-70 dark:op-90",
           )}
         >
           {metadata[columnId].name}

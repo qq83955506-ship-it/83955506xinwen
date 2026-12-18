@@ -1,13 +1,8 @@
 export function Footer() {
   return (
-    <>
-      <a href={`${Homepage}/blob/main/LICENSE`} target="_blank">MIT LICENSE</a>
-      <span>
-        <span>NewsNow © 2024 By </span>
-        <a href={Author.url} target="_blank">
-          {Author.name}
-        </a>
-      </span>
-    </>
+    <span>
+      <span>楠神资讯 © {new Date().getFullYear()} by </span>
+      <a href="https://83955506.xyz" target="_blank" rel="noreferrer" className="ns-footer-link">楠神</a>
+    </span>
   )
 }

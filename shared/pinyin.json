@@ -20,7 +20,6 @@
   "thepaper": "pengpaixinwen-rebang",
   "sputniknewscn": "weixingtongxunshe",
   "cankaoxiaoxi": "cankaoxiaoxi",
-  "pcbeta-windows11": "yuanjingluntan-Win11",
   "cls-telegraph": "cailianshe-dianbao",
   "cls-depth": "cailianshe-shendu",
   "cls-hot": "cailianshe-remen",
@@ -33,9 +32,6 @@
   "producthunt": "Product Hunt",
   "github-trending-today": "Github-Today",
   "bilibili-hot-search": "bilibili-resou",
-  "bilibili-hot-video": "bilibili-remenshipin",
-  "bilibili-ranking": "bilibili-paixingbang",
-  "kuaishou": "kuaishou",
   "kaopu": "kaopuxinwen",
   "jin10": "jinshishuju",
   "baidu": "baiduresou",
@@ -48,7 +44,6 @@
   "douban": "douban-remendianying",
   "steam": "Steam-zaixianrenshu",
   "tencent-hot": "tengxunxinwen-zonghezaobao",
-  "freebuf": "Freebuf-wangluoanquan",
   "qqvideo-tv-hotsearch": "tengxunshipin-resoubang",
   "iqiyi-hot-ranklist": "aiqiyi-rebobang"
 }

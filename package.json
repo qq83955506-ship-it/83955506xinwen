@@ -1,15 +1,14 @@
 {
-  "name": "newsnow",
+  "name": "nanshen-news",
   "type": "module",
   "version": "0.0.43",
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "author": {
-    "url": "https://github.com/ourongxing/",
-    "email": "orongxing@gmail.com",
-    "name": "ourongxing"
+    "name": "楠神",
+    "url": "https://83955506.xyz"
   },
-  "homepage": "https://github.com/ourongxing/newsnow",
+  "homepage": "https://83955506.xyz",
   "scripts": {
     "dev": "npm run presource && cross-env NODE_OPTIONS=--use-env-proxy vite dev",
     "build": "npm run presource && vite build",

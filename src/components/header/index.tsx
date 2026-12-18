@@ -17,9 +17,17 @@ function GoTop() {
   )
 }
 
-function Github() {
+function Search() {
+  const { toggle } = useSearchBar()
   return (
-    <button type="button" title="Github" className="i-ph:github-logo-duotone btn" onClick={() => window.open(Homepage)} />
+    <button type="button" title="搜索" className="i-ph:magnifying-glass-duotone btn" onClick={() => toggle(true)} />
+  )
+}
+
+function ThemeToggle() {
+  const { isDark, toggleDark } = useDark()
+  return (
+    <button type="button" title={isDark ? "浅色模式" : "深色模式"} className={$("btn", isDark ? "i-ph:sun-dim-duotone" : "i-ph:moon-stars-duotone")} onClick={toggleDark} />
   )
 }
 
@@ -50,18 +58,12 @@ export function Header() {
     <>
       <span className="flex justify-self-start">
         <Link to="/" className="flex gap-2 items-center">
-          <div className="h-10 w-10 bg-cover" title="logo" style={{ backgroundImage: "url(/icon.svg)" }} />
-          <span className="text-2xl font-brand line-height-none!">
-            <p>News</p>
-            <p className="mt--1">
-              <span className="color-primary-6">N</span>
-              <span>ow</span>
-            </p>
+          <div className="h-10 w-10 bg-cover ns-logo" title="logo" style={{ backgroundImage: "url(/icon.svg)" }} />
+          <span className="ns-brand">
+            <span className="ns-brand-name">楠神<span className="ns-brand-accent">资讯</span></span>
+            <span className="ns-brand-sub">实时热点 · 一站看完</span>
           </span>
         </Link>
-        <a target="_blank" href={`${Homepage}/releases/tag/v${Version}`} className="btn text-sm ml-1 font-mono">
-          {`v${Version}`}
-        </a>
       </span>
       <span className="justify-self-center">
         <span className="hidden md:(inline-block)">
@@ -71,7 +73,8 @@ export function Header() {
       <span className="justify-self-end flex gap-2 items-center text-xl text-primary-600 dark:text-primary">
         <GoTop />
         <Refresh />
-        <Github />
+        <Search />
+        <ThemeToggle />
         <Menu />
       </span>
     </>

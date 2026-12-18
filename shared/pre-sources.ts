@@ -97,7 +97,6 @@ export const originSources = {
     color: "blue",
     home: "https://36kr.com",
     column: "tech",
-    disable: "cf",
     sub: {
       quick: {
         title: "快讯",
@@ -185,6 +184,7 @@ export const originSources = {
   },
   "pcbeta": {
     name: "远景论坛",
+    disable: true,
     color: "blue",
     column: "tech",
     home: "https://bbs.pcbeta.com",
@@ -464,6 +464,7 @@ export const originSources = {
   },
   "freebuf": {
     name: "Freebuf",
+    disable: true,
     column: "china",
     title: "网络安全",
     color: "green",
